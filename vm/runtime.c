@@ -28,6 +28,10 @@
 
 void delay(unsigned long); // Arduino delay function
 
+#if defined(WISHIOT_MK4)
+	extern void wishiotMK4StopAllFromVM();
+#endif
+
 // Forward Reference Declarations
 
 static void softReset(int clearMemoryFlag);
@@ -204,6 +208,15 @@ void primsInit() {
 	addSDCardPrims();
 	#if defined(ESP32_S3_MATRIX_PORTAL)
 		addH75Prims();
+	#endif
+	#if defined(WISHIOT_MK4)
+		addWishiotMK4Prims();
+	#endif
+	#if defined(GPIO_SENSOR_PORTS)
+		addSensorPortPrims();
+	#endif
+	#if defined(GPIO_DISPLAY_PORTS)
+		addDisplayPortPrims();
 	#endif
 #endif
 }
@@ -536,6 +549,9 @@ static void softReset(int clearMemoryFlag) {
 	#endif
 
 	resetRadio();
+	#if defined(WISHIOT_MK4)
+		wishiotMK4StopAllFromVM();
+	#endif
 	stopPWM();
 	stopServos();
 	stopTone();

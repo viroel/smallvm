@@ -461,6 +461,9 @@ typedef enum {
 	SDCardPrims,
 	LGVLPrims,
 	H75Prims,
+	WishiotMK4Prims,
+	SensorPortPrims,
+	DisplayPortPrims,
 	PrimitiveSetCount
 } PrimitiveSetIndex;
 
@@ -482,6 +485,9 @@ void addOneWirePrims();
 void addEncoderPrims();
 void addSDCardPrims();
 void addH75Prims();
+void addWishiotMK4Prims();
+void addSensorPortPrims();
+void addDisplayPortPrims();
 
 // Named Primitive Support
 

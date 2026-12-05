@@ -598,7 +598,10 @@ method initPrimsets SmallCompiler {
 		encoder
 		sd
 		lgvl
-		h75'
+		h75
+		wishiotMK4
+		sensorPorts
+		displayPorts'
 
 	primsets = (dictionary)
 	primSetIndex = 0

@@ -24,7 +24,7 @@ method initialize MicroBlocksConnectWidget aMicroBlocksEditor {
 	indicatorM = (newMorph)
 	addPart morph indicatorM
 
-	connectionName = (newText (localized 'Connect') 'Arial' (14 * (global 'scale')) (microBlocksColor 'blueGray' 200))
+	connectionName = (newText (localized 'Connect') 'Arial' (16 * (global 'scale')) (microBlocksColor 'blueGray' 200))
 	addPart morph (morph connectionName)
 
 	dropDownArrowM = (newMorph)
@@ -38,21 +38,22 @@ method initialize MicroBlocksConnectWidget aMicroBlocksEditor {
 // highlighting
 
 method setHighlight MicroBlocksConnectWidget isOn {
+	iconScale = (1.25 * (global 'scale'))
 	highlightColor = (microBlocksColor 'yellow')
 	if isOn {
 		setColor connectionName highlightColor
-		setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' highlightColor)
+		setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' highlightColor nil iconScale)
 	} else {
 		setColor connectionName (microBlocksColor 'blueGray' 200)
-		setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' (microBlocksColor 'blueGray' 200))
+		setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' (microBlocksColor 'blueGray' 200) nil iconScale)
 	}
 
 	// change indicator highlight only if not connected
 	if (not isConnected) {
 		if isOn {
-			setCostume indicatorM (readSVGIcon 'icon-usb2')
+			setCostume indicatorM (readSVGIcon 'icon-usb2' nil nil iconScale)
 		} else {
-			setCostume indicatorM (readSVGIcon 'icon-usb')
+			setCostume indicatorM (readSVGIcon 'icon-usb' nil nil iconScale)
 		}
 	}
 }
@@ -94,12 +95,13 @@ method updateIndicator MicroBlocksConnectWidget forcefully {
 	status = (updateConnection (smallRuntime))
 	if (and (lastStatus == status) (forcefully != true)) { return } // no change
 	isConnected = ('connected' == status)
+	iconScale = (1.25 * (global 'scale'))
 
 	if isConnected {
-		setCostume indicatorM (readSVGIcon 'icon-usb3')
+		setCostume indicatorM (readSVGIcon 'icon-usb3' nil nil iconScale)
 		updateConnectionName this (checkBoardType (smallRuntime scripter))
 	} else {
-		setCostume indicatorM (readSVGIcon 'icon-usb')
+		setCostume indicatorM (readSVGIcon 'icon-usb' nil nil iconScale)
 		updateConnectionName this (localized 'Connect')
 	}
 	lastStatus = status

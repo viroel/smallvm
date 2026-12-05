@@ -847,7 +847,6 @@ method step MicroBlocksScripter {
 
 	if saveNeeded {
 		saveScripts this
-		syncScripts (smallRuntime)
 		saveNeeded = false
 	}
 	updateStopping (smallRuntime)

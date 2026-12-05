@@ -55,6 +55,12 @@ to openMicroBlocksEditor devMode {
 	readVersionFile (smallRuntime)
 	applyUserPreferences editor
 	developerModeChanged editor
+	if (or
+		('Browser' == (platform))
+		(contains (commandLine) '--personal-libraries')
+	) {
+		importEmbeddedLibrary (scripter editor) 'Personal ESP32'
+	}
 	if ('Browser' == (platform)) {
 		url = (browserURL)
 		langCode = (urlParameter url 'lang')
@@ -175,9 +181,9 @@ method addTopBarParts MicroBlocksEditor {
 	add rightItems (24 * scale)
 	add rightItems (vSeparator this)
 	add rightItems (24 * scale)
-	add rightItems (addSVGIconButton this 'icon-start' 'startAll' 'Start')
+	add rightItems (addLargeSVGIconButton this 'icon-start' 'startAll' 'Start')
 	add rightItems (8 * scale)
-	add rightItems (addSVGIconButton this 'icon-stop' 'stopAndSyncScripts' 'Stop')
+	add rightItems (addLargeSVGIconButton this 'icon-stop' 'stopAndSyncScripts' 'Stop')
 	add rightItems (24 * scale)
 }
 
@@ -510,7 +516,7 @@ method isAbsolutePath MicroBlocksEditor fName {
 // board control buttons
 
 method connectToBoard MicroBlocksEditor { selectPort (smallRuntime) }
-method stopAndSyncScripts MicroBlocksEditor { stopAndSyncScripts (smallRuntime) }
+method stopAndSyncScripts MicroBlocksEditor { stopOnly (smallRuntime) }
 method startAll MicroBlocksEditor { startAll (smallRuntime) }
 
 // project title
@@ -1417,6 +1423,17 @@ method addSVGIconButton MicroBlocksEditor iconName selector hint {
 	highlightColor = (microBlocksColor 'yellow')
 	button = (newButton '' (action selector this))
 	setCostumes button (readSVGIcon iconName normalColor) (readSVGIcon iconName highlightColor)
+	if (notNil hint) { setHint button (localized hint) }
+	addPart morph (morph button)
+	return button
+}
+
+method addLargeSVGIconButton MicroBlocksEditor iconName selector hint {
+	normalColor = (microBlocksColor 'blueGray' 500)
+	highlightColor = (microBlocksColor 'yellow')
+	iconScale = (1.33 * (global 'scale'))
+	button = (newButton '' (action selector this))
+	setCostumes button (readSVGIcon iconName normalColor nil iconScale) (readSVGIcon iconName highlightColor nil iconScale)
 	if (notNil hint) { setHint button (localized hint) }
 	addPart morph (morph button)
 	return button

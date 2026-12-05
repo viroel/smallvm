@@ -14,9 +14,11 @@
 cp -r ../../Examples .
 cp -r ../../Libraries .
 mkdir precompiled
-cp -r ../../precompiled/*.hex precompiled
-cp -r ../../precompiled/*.uf2 precompiled
-cp -r ../../precompiled/*.bin precompiled
+# Precompiled firmware images are optional for running the browser IDE.
+# Copy them when available, but do not fail when this checkout lacks them.
+for pattern in ../../precompiled/*.hex ../../precompiled/*.uf2 ../../precompiled/*.bin; do
+    if [ -e "$pattern" ]; then cp -r "$pattern" precompiled; fi
+done
 mkdir esp32
 cp -r ../../esp32/*.bin esp32
 cp -r ../../gp/runtime .

@@ -50,8 +50,10 @@ method evalOnBoard SmallRuntime aBlock showBytes {
 		return
 	}
 	if (isNil (ownerThatIsA (morph aBlock) 'ScriptEditor')) {
-		// running a block from the palette
-		saveAllChunks this true aBlock
+		// Palette blocks are not uploaded when clicked. Upload and run the
+		// project with the Play button instead.
+		showError (morph aBlock) (localized 'Press Play to send the project to the board.')
+		return
 	}
 	runChunk this (lookupChunkID this aBlock)
 }
@@ -1485,7 +1487,26 @@ method startAll SmallRuntime {
 		return
 	}
 
+	// Upload the current IDE project only when Play is pressed.
+	step scripter
+	suspendCodeFileUpdates this
+	saveAllChunks this true
+	resumeCodeFileUpdates this
+	showDownloadProgress (findMicroBlocksEditor) 3 1
+	if codeStoreFull { return }
 	sendStartAll this
+}
+
+method stopOnly SmallRuntime alreadyStopped {
+	// Stop the board without uploading the current IDE project.
+	step scripter
+	removeHint (global 'page')
+	if (and (notNil port) (true != alreadyStopped)) {
+		sendStopAll this
+		softReset this
+	}
+	clearRunningHighlights this
+	doOneCycle (global 'page')
 }
 
 method sendStartAll SmallRuntime {

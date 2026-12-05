@@ -680,6 +680,15 @@ void restartSerial() {
 
 void BLE_setEnabled(int enableFlag) {
 	// Invoked by BLE command to enable/diable BLE. Feature not supported on nRF52 boards.
+	#if defined(WISHIOT_MK4)
+		// The WishIoT prototype always needs BLE for motor advertisements.
+		// Keep the legacy command harmless and do not persist a disabled flag.
+		(void) enableFlag;
+		deleteFile(BLE_DISABLED_FILE);
+		BLE_start();
+		BLE_allowShutdown = false;
+		return;
+	#endif
 
 	#if defined(ARDUINO_ARCH_ESP32) || defined(RP2040_PHILHOWER)
 		// Disable BLE connections from IDE if BLE_DISABLED_FILE file exists.
@@ -707,7 +716,9 @@ int BLE_isEnabled() {
 		BLE_allowShutdown = true; // only allow BLE shutdown on Springbot boards for now
 	#endif
 
-	#if defined(ARDUINO_ARCH_ESP32) || defined(RP2040_PHILHOWER)
+	#if defined(WISHIOT_MK4)
+		return true;
+	#elif defined(ARDUINO_ARCH_ESP32) || defined(RP2040_PHILHOWER)
 		if (fileExists(BLE_DISABLED_FILE)) {
 			BLE_allowShutdown = false;
 			return false;

@@ -1,0 +1,31 @@
+module 'ESP32 Display Port' Output
+author MicroBlocks
+version 0 1
+tags display i2c esp32 ssd1306
+description 'Compact ESP32 display port support for a 128x64 Adafruit SSD1306-compatible I2C display. Uses configurable SDA and SCL GPIO pins and text output.'
+
+  spec ' ' 'displayPorts_configure' 'configure and initialize SSD1306 display SDA pin _ SCL pin _ address _' 'num num num' 21 22 60
+  spec 'r' 'displayPorts_init' 'initialize SSD1306 display again'
+  spec 'r' 'displayPorts_status' 'display status (0 unavailable, 1 configured, 2 ready)'
+  spec ' ' 'displayPorts_clear' 'clear SSD1306 display'
+  spec ' ' 'displayPorts_writeLine' 'write _ on SSD1306 display line _' 'str num' 'Hello' 0
+
+to displayPorts_configure sda scl address {
+  return ('[displayPorts:configure]' sda scl address)
+}
+
+to displayPorts_init {
+  return ('[displayPorts:init]')
+}
+
+to displayPorts_status {
+  return ('[displayPorts:status]')
+}
+
+to displayPorts_clear {
+  '[displayPorts:clear]'
+}
+
+to displayPorts_writeLine text line {
+  '[displayPorts:writeLine]' text line
+}

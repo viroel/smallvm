@@ -729,12 +729,9 @@ method clicked Block hand {
 
 	topBlock = (topBlock this)
 	if (isPrototypeHat topBlock) { return }
-	runtime = (smallRuntime)
-	if (isRunning runtime topBlock) {
-		stopRunningChunk runtime (lookupChunkID runtime topBlock)
-	} else {
-		evalOnBoard runtime topBlock
-	}
+	// Clicking a block only selects it. Uploading and starting the project
+	// is reserved for the IDE Play button.
+	return true
 }
 
 method gpClicked Block hand {
