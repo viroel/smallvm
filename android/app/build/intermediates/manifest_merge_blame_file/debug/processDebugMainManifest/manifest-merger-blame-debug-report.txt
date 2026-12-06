@@ -1,0 +1,81 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="org.wishiot.microblocks"
+4    android:versionCode="1"
+5    android:versionName="0.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-feature
+11-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:2:5-90
+12        android:name="android.hardware.bluetooth_le"
+12-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:2:19-63
+13        android:required="true" />
+13-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:2:64-87
+14
+15    <uses-permission
+15-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:4:5-5:38
+16        android:name="android.permission.BLUETOOTH"
+16-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:4:22-65
+17        android:maxSdkVersion="30" />
+17-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:5:9-35
+18    <uses-permission
+18-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:6:5-7:38
+19        android:name="android.permission.BLUETOOTH_ADMIN"
+19-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:6:22-71
+20        android:maxSdkVersion="30" />
+20-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:7:9-35
+21    <uses-permission
+21-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:8:5-9:38
+22        android:name="android.permission.ACCESS_FINE_LOCATION"
+22-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:8:22-76
+23        android:maxSdkVersion="30" />
+23-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:9:9-35
+24    <uses-permission
+24-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:10:5-11:58
+25        android:name="android.permission.BLUETOOTH_SCAN"
+25-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:10:22-70
+26        android:usesPermissionFlags="neverForLocation" />
+26-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:11:9-55
+27    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+27-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:12:5-76
+27-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:12:22-73
+28
+29    <application
+29-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:14:5-29:19
+30        android:allowBackup="false"
+30-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:17:9-36
+31        android:debuggable="true"
+32        android:extractNativeLibs="false"
+33        android:label="WishIoT MicroBlocks"
+33-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:15:9-44
+34        android:supportsRtl="true"
+34-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:18:9-35
+35        android:theme="@style/AppTheme" >
+35-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:16:9-40
+36        <activity
+36-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:19:9-28:20
+37            android:name="org.wishiot.microblocks.MainActivity"
+37-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:20:13-41
+38            android:configChanges="orientation|screenSize|keyboardHidden"
+38-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:22:13-74
+39            android:exported="true"
+39-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:23:13-36
+40            android:screenOrientation="unspecified" >
+40-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:21:13-52
+41            <intent-filter>
+41-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:24:13-27:29
+42                <action android:name="android.intent.action.MAIN" />
+42-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:25:17-69
+42-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:25:25-66
+43
+44                <category android:name="android.intent.category.LAUNCHER" />
+44-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:26:17-77
+44-->/home/dviroel/Arduino/smallvm/android/app/src/main/AndroidManifest.xml:26:27-74
+45            </intent-filter>
+46        </activity>
+47    </application>
+48
+49</manifest>
