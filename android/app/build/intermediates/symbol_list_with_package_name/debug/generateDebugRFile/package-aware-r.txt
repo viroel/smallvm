@@ -1,2 +1,0 @@
-org.wishiot.microblocks
-style AppTheme

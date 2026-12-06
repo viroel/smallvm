@@ -1,7 +1,0 @@
-org.wishiot.microblocks.app-pngs-0 /home/dviroel/Arduino/smallvm/android/app/build/generated/res/pngs/debug
-org.wishiot.microblocks.app-updated_navigation_xml-1 /home/dviroel/Arduino/smallvm/android/app/build/generated/updated_navigation_xml/debug
-org.wishiot.microblocks.app-packageDebugResources-2 /home/dviroel/Arduino/smallvm/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-org.wishiot.microblocks.app-packageDebugResources-3 /home/dviroel/Arduino/smallvm/android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-org.wishiot.microblocks.app-debug-4 /home/dviroel/Arduino/smallvm/android/app/build/intermediates/merged_res/debug/mergeDebugResources
-org.wishiot.microblocks.app-debug-5 /home/dviroel/Arduino/smallvm/android/app/src/debug/res
-org.wishiot.microblocks.app-main-6 /home/dviroel/Arduino/smallvm/android/app/src/main/res
