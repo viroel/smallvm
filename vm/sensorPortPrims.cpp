@@ -26,9 +26,20 @@ static SensorPort ports[3] = {
 	{-1, -1, "", ""}
 };
 
+// Distance result codes. Positive values are centimeters.
+// 400 means that no echo was received after all read attempts.
+enum HCSR04Result {
+	HCSR04_NO_ECHO = 400,
+	HCSR04_INVALID_PORT = -1,
+	HCSR04_NOT_CONFIGURED = -2,
+	HCSR04_WRONG_SENSOR_TYPE = -3,
+	HCSR04_WRONG_SENSOR_MODEL = -4
+};
+
 static int portIndex(OBJ portObj) {
 	if (!IS_TYPE(portObj, StringType)) return -1;
 	char c = (char) toupper((unsigned char) obj2str(portObj)[0]);
+	if (c >= 'X' && c <= 'Z') return c - 'X';
 	if (c < 'A' || c > 'C') return -1;
 	return c - 'A';
 }
@@ -91,21 +102,32 @@ static OBJ primSensorModel(int argCount, OBJ *args) { return sensorString(argCou
 
 static OBJ primHCSR04Distance(int argCount, OBJ *args) {
 	int index = (argCount > 0) ? portIndex(args[0]) : -1;
-	if (index < 0) return int2obj(400);
+	if (index < 0) return int2obj(HCSR04_INVALID_PORT);
 	SensorPort &port = ports[index];
-	if ((port.triggerPin < 0) || (port.echoPin < 0)) return int2obj(400);
-	if (!equalsIgnoreCase(port.type, "ultrasound") && !equalsIgnoreCase(port.type, "distance")) return int2obj(400);
-	if (!equalsIgnoreCase(port.model, "HC-SR04") && !equalsIgnoreCase(port.model, "HCSR04")) return int2obj(400);
+	if ((port.triggerPin < 0) || (port.echoPin < 0)) return int2obj(HCSR04_NOT_CONFIGURED);
+	if (!equalsIgnoreCase(port.type, "ultrasound") && !equalsIgnoreCase(port.type, "distance")) {
+		return int2obj(HCSR04_WRONG_SENSOR_TYPE);
+	}
+	if (!equalsIgnoreCase(port.model, "HC-SR04") && !equalsIgnoreCase(port.model, "HCSR04")) {
+		return int2obj(HCSR04_WRONG_SENSOR_MODEL);
+	}
 
-	// HC-SR04: trigger pulse followed by an echo pulse. Timeout is about 4 m.
-	digitalWrite(port.triggerPin, LOW);
-	delayMicroseconds(2);
-	digitalWrite(port.triggerPin, HIGH);
-	delayMicroseconds(10);
-	digitalWrite(port.triggerPin, LOW);
-	unsigned long duration = pulseIn(port.echoPin, HIGH, 24000);
-	if (!duration) return int2obj(400);
-	return int2obj((int) (duration / 58));
+	// HC-SR04: trigger pulse followed by an echo pulse. Timeout is about 3 m.
+	// A missed echo can be transient, so retry three times after the initial
+	// attempt with a short quiet interval before reporting no echo.
+	static const int maxAttempts = 3;
+	static const unsigned long retryDelayUs = 60000;
+	for (int attempt = 0; attempt < maxAttempts; attempt++) {
+		digitalWrite(port.triggerPin, LOW);
+		delayMicroseconds(2);
+		digitalWrite(port.triggerPin, HIGH);
+		delayMicroseconds(10);
+		digitalWrite(port.triggerPin, LOW);
+		unsigned long duration = pulseIn(port.echoPin, HIGH, 30000);
+		if (duration != 0) return int2obj((int) (duration / 58));
+		if (attempt + 1 < maxAttempts) delayMicroseconds(retryDelayUs);
+	}
+	return int2obj(HCSR04_NO_ECHO);
 }
 
 static PrimEntry entries[] = {

@@ -1,5 +1,0 @@
-module 'Personal ESP32' Input
-author MicroBlocks
-version 0 1
-description 'Personal ESP32 libraries for the WishIoT prototype.'
-depends 'WishIoT MK4' 'ESP32 Sensor Ports' 'ESP32 Display Port'

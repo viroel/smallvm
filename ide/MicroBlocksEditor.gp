@@ -59,7 +59,8 @@ to openMicroBlocksEditor devMode {
 		('Browser' == (platform))
 		(contains (commandLine) '--personal-libraries')
 	) {
-		importEmbeddedLibrary (scripter editor) 'Personal ESP32'
+		importEmbeddedLibrary (scripter editor) 'MK Motors'
+		importEmbeddedLibrary (scripter editor) 'Sonar Sensor'
 	}
 	if ('Browser' == (platform)) {
 		url = (browserURL)

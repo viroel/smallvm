@@ -66,7 +66,7 @@ The resulting executable is:
 
 ## Run the local IDE with personal libraries
 
-The native IDE can automatically import the `Personal ESP32` library when started with `--personal-libraries`.
+The native IDE can automatically import the personal libraries when started with `--personal-libraries`.
 
 Run it from the `gp` directory:
 
@@ -85,20 +85,8 @@ Personal libraries are stored in:
 
 The current prototype libraries include:
 
-- `Personal ESP32.ubl`
-- `WishIoT MK4.ubl`
-- `ESP32 Sensor Ports.ubl`
-- `ESP32 Display Port.ubl`
-
-## Personal libraries in the browser IDE
-
-The browser build embeds the complete `Libraries` directory. The browser IDE startup code also automatically imports `Personal ESP32`, which imports its dependencies:
-
-- WishIoT MK4
-- ESP32 Sensor Ports
-- ESP32 Display Port
-
-After changing a library or IDE startup code, rebuild the browser IDE and redeploy it. A browser project starts with a new project, so libraries must either be imported at startup or manually added to the project.
+- `MK Motors.ubl`
+- `Sonar Sensor.ubl`
 
 ## Build the browser IDE
 

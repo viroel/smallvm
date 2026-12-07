@@ -24,11 +24,13 @@ class AndroidBleBridge(private val context: Context, private val webView: WebVie
     private var gatt: BluetoothGatt? = null
     private var requestId: String? = null
     private var connectId: String? = null
+    private var disconnectId: String? = null
     private var notifyId: String? = null
     private var scanning = false
     private val handler = Handler(Looper.getMainLooper())
     private var scanTimeout: Runnable? = null
     private var connectTimeout: Runnable? = null
+    private var disconnectTimeout: Runnable? = null
 
     private fun callback(name: String, vararg values: String) {
         val args = values.joinToString(",") { org.json.JSONObject.quote(it) }
@@ -138,12 +140,25 @@ class AndroidBleBridge(private val context: Context, private val webView: WebVie
                 // Let Android deliver the disconnection to the ESP32 before
                 // closing the local GATT object. This allows the ESP32 server
                 // to resume advertising normally.
+                disconnectTimeout?.let { handler.removeCallbacks(it) }
+                disconnectId = id
+                disconnectTimeout = Runnable {
+                    val pending = disconnectId
+                    disconnectId = null
+                    gatt?.close()
+                    gatt = null
+                    device = null
+                    if (pending != null) callback("resolve", pending, "disconnected")
+                    callback("disconnected")
+                }.also { handler.postDelayed(it, 5_000) }
                 connection.disconnect()
             } else {
                 device = null
+                callback("resolve", id, "disconnected")
+                callback("disconnected")
             }
-            callback("resolve", id, "disconnected")
         } catch (error: Throwable) {
+            disconnectId = null
             Log.e("AndroidBleBridge", "BLE disconnect failed", error)
             callback("reject", id, "BLE disconnect failed: ${error.message ?: error.javaClass.simpleName}")
         }
@@ -153,6 +168,7 @@ class AndroidBleBridge(private val context: Context, private val webView: WebVie
     fun close() {
         scanTimeout?.let { handler.removeCallbacks(it) }
         connectTimeout?.let { handler.removeCallbacks(it) }
+        disconnectTimeout?.let { handler.removeCallbacks(it) }
         adapter?.bluetoothLeScanner?.let { if (scanning) it.stopScan(scanCallback) }
         scanning = false
         gatt?.disconnect()
@@ -160,6 +176,7 @@ class AndroidBleBridge(private val context: Context, private val webView: WebVie
         gatt = null
         requestId = null
         connectId = null
+        disconnectId = null
         device = null
     }
 
@@ -195,8 +212,12 @@ class AndroidBleBridge(private val context: Context, private val webView: WebVie
             if (state == BluetoothProfile.STATE_DISCONNECTED) {
                 connectTimeout?.let { handler.removeCallbacks(it) }
                 connectTimeout = null
+                disconnectTimeout?.let { handler.removeCallbacks(it) }
+                disconnectTimeout = null
                 connectId?.let { callback("reject", it, "BLE connection failed: $status") }
                 connectId = null
+                disconnectId?.let { callback("resolve", it, "disconnected") }
+                disconnectId = null
                 if (gatt === g) gatt = null
                 device = null
                 g.close()

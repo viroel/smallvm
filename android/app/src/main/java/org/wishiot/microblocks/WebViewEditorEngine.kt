@@ -70,6 +70,7 @@ class WebViewEditorEngine(context: Context) : EditorEngine {
         webView.settings.useWideViewPort = true
         webView.settings.loadWithOverviewMode = false
         webView.settings.setSupportZoom(false)
+        webView.settings.cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
         webView.overScrollMode = WebView.OVER_SCROLL_NEVER
         webView.addJavascriptInterface(bleBridge, "AndroidBle")
     }
@@ -81,7 +82,10 @@ class WebViewEditorEngine(context: Context) : EditorEngine {
         // A synthetic HTTPS origin allows Emscripten's fetch() calls for the
         // .data and .wasm files to work inside Android WebView. The requests
         // never reach the network; they are served from APK assets below.
-        webView.loadUrl("https://$assetHost/microblocks.html")
+        // Do not let a previous APK's WebView cache keep an older bundled
+        // gp_wasm.data/runtime after the Android IDE is updated.
+        webView.clearCache(true)
+        webView.loadUrl("https://$assetHost/microblocks.html?androidHost=1")
     }
 
     override fun dispose() {

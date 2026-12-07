@@ -28,7 +28,7 @@ method initialize MicroBlocksConnectWidget aMicroBlocksEditor {
 	addPart morph (morph connectionName)
 
 	dropDownArrowM = (newMorph)
-	addPart morph dropDownArrowM
+	if (not (isMobile)) { addPart morph dropDownArrowM }
 
 	setHighlight this false
 	fixLayout this
@@ -42,10 +42,14 @@ method setHighlight MicroBlocksConnectWidget isOn {
 	highlightColor = (microBlocksColor 'yellow')
 	if isOn {
 		setColor connectionName highlightColor
-		setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' highlightColor nil iconScale)
+		if (not (isMobile)) {
+			setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' highlightColor nil iconScale)
+		}
 	} else {
 		setColor connectionName (microBlocksColor 'blueGray' 200)
-		setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' (microBlocksColor 'blueGray' 200) nil iconScale)
+		if (not (isMobile)) {
+			setCostume dropDownArrowM (readSVGIcon 'dropdown-arrow' (microBlocksColor 'blueGray' 200) nil iconScale)
+		}
 	}
 
 	// change indicator highlight only if not connected
@@ -76,9 +80,11 @@ method fixLayout MicroBlocksConnectWidget {
 	setPosition m x (centerY - ((height m) / 2))
 	x += ((width m) + space)
 
-	m = dropDownArrowM
-	setPosition m x (centerY - ((height m) / 2))
-	x += (width m)
+	if (not (isMobile)) {
+		m = dropDownArrowM
+		setPosition m x (centerY - ((height m) / 2))
+		x += (width m)
+	}
 
 	setExtent morph (x - (left morph)) (topBarHeight editor)
 }
@@ -99,7 +105,11 @@ method updateIndicator MicroBlocksConnectWidget forcefully {
 
 	if isConnected {
 		setCostume indicatorM (readSVGIcon 'icon-usb3' nil nil iconScale)
-		updateConnectionName this (checkBoardType (smallRuntime scripter))
+		if isMobile {
+			updateConnectionName this (localized 'Disconnect')
+		} else {
+			updateConnectionName this (checkBoardType (smallRuntime scripter))
+		}
 	} else {
 		setCostume indicatorM (readSVGIcon 'icon-usb' nil nil iconScale)
 		updateConnectionName this (localized 'Connect')
@@ -116,7 +126,17 @@ method updateConnectionName MicroBlocksConnectWidget aString {
 
 // connect to board
 
-method connectToBoard MicroBlocksConnectWidget { selectPort (smallRuntime) }
+method connectToBoard MicroBlocksConnectWidget {
+	if isMobile {
+		if isConnected {
+			webSerialConnect (smallRuntime) 'disconnect'
+		} else {
+			webSerialConnect (smallRuntime) 'connect (BLE)'
+		}
+	} else {
+		selectPort (smallRuntime)
+	}
+}
 
 // events
 

@@ -1,0 +1,28 @@
+module 'Sonar Sensor' Input
+author Wishiot
+version 0 1
+tags sensor gpio esp32 sonar
+description 'Control HC-SR04 sonar sensors connected to the fixed X, Y, and Z ESP32 ports. Distance is in centimeters; 0 means no echo, and negative values report errors.'
+choices sonarSensor_port X Y Z
+
+  spec ' ' 'sonarSensor_configure' 'CONFIG SONAR _' 'menu.sonarSensor_port' 'X'
+  spec 'r' 'sonarSensor_distance' 'DISTANCIA SONAR _ (cm)' 'menu.sonarSensor_port' 'X'
+
+to sonarSensor_configure port {
+  if (port == 'X') {
+    '[sensorPorts:assign]' port 'ultrasound' 'HC-SR04'
+    '[sensorPorts:configure]' port 25 18
+  }
+  if (port == 'Y') {
+    '[sensorPorts:assign]' port 'ultrasound' 'HC-SR04'
+    '[sensorPorts:configure]' port 33 19
+  }
+  if (port == 'Z') {
+    '[sensorPorts:assign]' port 'ultrasound' 'HC-SR04'
+    '[sensorPorts:configure]' port 33 21
+  }
+}
+
+to sonarSensor_distance port {
+  return ('[sensorPorts:hcsr04Distance]' port)
+}

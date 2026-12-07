@@ -1,0 +1,27 @@
+module 'MK Motors' Output
+author Wishiot
+version 0 1
+choices mkMotors_motor A B C D
+choices mkMotors_velocity '1' '2' '3'
+choices mkMotors_direction F R
+choices mkMotors_stopMotor A B C D ALL
+description 'Control the four motors of a Mould King 4.0 motor module through the WishIoT MK4 BLE transmitter.'
+
+  spec ' ' 'mkMotors_setMotor' 'Set Motor _ speed _ direction _' 'menu.mkMotors_motor menu.mkMotors_velocity menu.mkMotors_direction' 'A' '1' 'F'
+  spec ' ' 'mkMotors_stopMotor' 'Stop Motor _' 'menu.mkMotors_stopMotor' 'A'
+
+to mkMotors_setMotor motor velocity direction {
+  speed = 100
+  if (velocity == '1') {speed = 20}
+  if (velocity == '2') {speed = 50}
+  if (direction == 'R') {speed = (0 - speed)}
+  '[wishiotMK4:setMotor]' motor speed
+}
+
+to mkMotors_stopMotor motor {
+  if (motor == 'ALL') {
+    '[wishiotMK4:stopAll]'
+  } else {
+    '[wishiotMK4:setMotor]' motor 0
+  }
+}
